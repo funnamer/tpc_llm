@@ -1,0 +1,17 @@
+{
+    "uid": "e20241028160406080180",
+    "tag": "easy",
+    "start_city": "深圳",
+    "target_city": "成都",
+    "days": 1,
+    "people_number": 1,
+    "limit_rooms": false,
+    "limits_room_type": false,
+    "hard_logic_py": [
+        "result=(day_count(plan)==1)",
+        "result=(people_count(plan)==1)",
+        "result_list=[]\nresult=(day_count(plan)==1)\nresult_list.append(result)\nresult=(people_count(plan)==1)\nresult_list.append(result)\nresult=False\nactivity_cost_total=0 \nfor activity in allactivities(plan):\n    activity_cost_total+=activity_cost(activity)\n    activity_cost_total += innercity_transport_cost(activity_transports(activity))\nresult=(activity_cost_total<=2000)\nresult_list.append(result)"
+    ],
+    "nature_language": "当前位置深圳。我一个人想去成都玩一天，预算2000人民币，请给我一个旅行规划。",
+    "nature_language_en": "Current location: Shenzhen. I want to travel to Chengdu alone for a day with a budget of 2000 RMB. Please provide me with a travel plan."
+}

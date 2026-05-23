@@ -1,0 +1,20 @@
+{
+  "uid": "t20241206211714066351",
+  "tag": "easy",
+  "start_city": "武汉",
+  "target_city": "成都",
+  "days": 2,
+  "people_number": 2,
+  "limit_rooms": false,
+  "limits_room_type": false,
+  "hard_logic_py": [
+    "result=(day_count(plan)==2)",
+    "result=(people_count(plan)==2)",
+    "intercity_transport_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane']: intercity_transport_set.add(intercity_transport_type(activity))\nresult=({'train'}==intercity_transport_set)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=2: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=2: result=False",
+    "result=True\nfor activity in allactivities(plan):\n  if innercity_transport_type(activity_transports(activity))=='taxi'and taxi_cars(activity_transports(activity))!=1: result=False"
+  ],
+  "nature_language": "当前位置武汉。我和朋友计划去成都玩两天，选择火车出行。请给我一个旅行规划。",
+  "nature_language_en": "Current location: Wuhan. My friend and I are planning to visit Chengdu for two days. We have chosen to travel by train. Please provide me with a travel itinerary.",
+  "generate_logic": "[\n    \"result_list=[]\\nresult=(day_count(plan)==2)\\nresult_list.append(result)\\nresult=(people_count(plan)==2)\\nresult_list.append(result)\\nresult=True\\nfor activity in allactivities(plan):\\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=2: result=False\\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=2: result=False\\nresult_list.append(result)\\nresult=True\\nfor activity in allactivities(plan):\\n  if innercity_transport_type(activity_transports(activity))=='taxi'and taxi_cars(activity_transports(activity))!=1: result=False\\nresult_list.append(result)\\nresult=True\\nintercity_transport_go=''\\nintercity_transport_back=''\\nif allactivities(plan)[0]['type'] != \\\"train\\\" or intercity_transport_origin(allactivities(plan)[0])!=start_city(plan) or allactivities(plan)[-1]['type'] != \\\"train\\\" or intercity_transport_origin(allactivities(plan)[-1])!=target_city(plan):\\n  result=False\\nresult_list.append(result)\",\n    \"result=False\\nintercity_transport_go=''\\nintercity_transport_back=''\\nif allactivities(plan)[0]['type'] == \\\"train\\\" and intercity_transport_origin(allactivities(plan)[0])==start_city(plan) and allactivities(plan)[-1]['type'] == \\\"train\\\" and intercity_transport_origin(allactivities(plan)[-1])==target_city(plan):\\n  result=True\",\n    \"result=True\\nfor activity in allactivities(plan):\\n  if activity_type(activity)=='transportation':\\n    if innercity_transport_type(activity_transports(activity)) != 'walk' and innercity_transport_time(activity_transports(activity))>30:\\n      result=False\",\n    \"result=True\\nfor activity in allactivities(plan):\\n  if activity_type(activity)=='transportation' and innercity_transport_type(activity_transports(activity))!='metro' and innercity_transport_type(activity_transports(activity))!='taxi':\\n    result=False\"\n]"
+}

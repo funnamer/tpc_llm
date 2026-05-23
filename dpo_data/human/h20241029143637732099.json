@@ -1,0 +1,18 @@
+{
+  "uid": "h20241029143637732099",
+  "tag": "human",
+  "start_city": "苏州",
+  "target_city": "武汉",
+  "days": 5,
+  "people_number": 3,
+  "limit_rooms": false,
+  "limits_room_type": false,
+  "hard_logic_py": [
+    "result=(day_count(plan)==5)",
+    "result=(people_count(plan)==3)",
+    "result=True\nfor activity in allactivities(plan):\n  if innercity_transport_type(activity_transports(activity))=='taxi'and taxi_cars(activity_transports(activity))!=1: result=False"
+  ],
+  "nature_language": "[当前位置苏州,目标位置武汉,旅行人数3,旅行天数5] 我们3个人去武汉旅游五天，预计在珞珈山附近居住，想去品尝当地美食，有什么推荐的吗？",
+  "nature_language_en": "[Current location: Suzhou, Destination: Wuhan, Number of travelers: 3, Number of travel days: 5] The three of us are going to Wuhan for a five-day trip. We plan to stay near Luojia Mountain and would like to try some local cuisine. Do you have any recommendations?",
+  "generate_logic": "[\n    \"accommodation_position_set=set()\\nfor activity in allactivities(plan):\\n  if activity_type(activity)=='accommodation': accommodation_position_set.add(activity_position(activity))\\nresult=({\\\"珞珈山附近\\\"}&accommodation_position_set)\",\n    \"restaurant_type_set=set()\\nfor activity in allactivities(plan):\\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_type_set.add(restaurant_type(activity, target_city(plan)))\\nresult=(set(['云南菜', '西藏菜', '东北菜', '烧烤', '亚洲菜', '粤菜', '西北菜', '闽菜', '客家菜', '快餐简餐', '川菜', '台湾菜', '其他', '清真菜', '小吃', '西餐', '素食', '日本料理', '江浙菜', '湖北菜', '东南亚菜', '湘菜', '北京菜', '韩国料理', '海鲜', '中东料理', '融合菜', '茶馆/茶室', '酒吧/酒馆', '创意菜', '自助餐', '咖啡店', '本帮菜', '徽菜', '拉美料理', '鲁菜', '新疆菜', '农家菜', '海南菜', '火锅', '面包甜点', '其他中餐'])<=restaurant_type_set)\",\n    \"result=(day_count(plan)==5)\",\n    \"result=(people_count(plan)==3)\",\n    \"result=True\\nfor activity in allactivities(plan):\\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=3: result=False\\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=3: result=False\",\n    \"result=True\\nfor activity in allactivities(plan):\\n  if innercity_transport_type(activity_transports(activity))=='taxi'and taxi_cars(activity_transports(activity))!=1: result=False\"\n]"
+}

@@ -1,0 +1,5 @@
+model/
+.idea/
+qwen-dsl-qlora-output.zip
+qwen-dsl-qlora-output/
+.env

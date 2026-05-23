@@ -1,0 +1,19 @@
+{
+    "uid": "h20241029143858969810",
+    "tag": "human",
+    "start_city": "南京",
+    "target_city": "重庆",
+    "days": 5,
+    "people_number": 1,
+    "limit_rooms": false,
+    "limits_room_type": false,
+    "hard_logic_py": [
+        "total_cost=0 \nfor activity in allactivities(plan):\n    total_cost+=activity_cost(activity)\n    total_cost += innercity_transport_cost(activity_transports(activity))\nresult=(total_cost<=50000)",
+        "restaurant_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_type_set.add(restaurant_type(activity, target_city(plan)))\nresult=({\"云南菜\", \"西藏菜\", \"东北菜\", \"烧烤\", \"亚洲菜\", \"粤菜\", \"西北菜\", \"闽菜\", \"客家菜\", \"快餐简餐\", \"川菜\", \"台湾菜\", \"其他\", \"清真菜\", \"小吃\", \"西餐\", \"素食\", \"日本料理\", \"江浙菜\", \"湖北菜\", \"东南亚菜\", \"湘菜\", \"北京菜\", \"韩国料理\", \"海鲜\", \"中东料理\", \"融合菜\", \"茶馆/茶室\", \"酒吧/酒馆\", \"创意菜\", \"自助餐\", \"咖啡店\", \"本帮菜\", \"徽菜\", \"拉美料理\", \"鲁菜\", \"新疆菜\", \"农家菜\", \"海南菜\", \"火锅\", \"面包甜点\", \"其他中餐\"}<=restaurant_type_set)",
+        "attraction_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_name_set.add(activity_position(activity))\nresult=not({\"故宫\", \"长城\", \"兵马俑\", \"西湖\", \"黄山\", \"张家界\", \"九寨沟\", \"泰山\", \"华山\", \"峨眉山\", \"庐山\", \"黄山\", \"桂林山水\", \"西湖\", \"苏州园林\", \"敦煌莫高窟\", \"布达拉宫\", \"孔庙孔府孔林\", \"少林寺\", \"龙门石窟\", \"泰山\", \"武夷山\", \"黄山\", \"峨眉山\", \"庐山\", \"桂林山水\", \"西湖\", \"苏州园林\", \"敦煌莫高窟\", \"布达拉宫\", \"孔庙孔府孔林\", \"少林寺\", \"龙门石窟\"}<=attraction_name_set)",
+        "result=(day_count(plan)==5)",
+        "result=(people_count(plan)==1)"
+    ],
+    "nature_language": "[当前位置南京,目标位置重庆,旅行人数1,旅行天数5] 当前位置南京，我希望去重庆进行5天的深度旅行。预算限制在50000元以内。请在这个范围内给予我尽可能好的饮食条件。我不喜欢太过繁忙的景点，请尽可能安排游客人数较少的景点。",
+    "nature_language_en": "[Current location: Nanjing, Destination: Chongqing, Number of travelers: 1, Travel days: 5] Currently in Nanjing, I would like to go to Chongqing for a 5-day in-depth trip. The budget is limited to 50,000 RMB. Please provide me with the best possible dining conditions within this range. I don't like overly crowded attractions, so please arrange for attractions with fewer tourists as much as possible."
+}

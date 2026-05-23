@@ -1,0 +1,19 @@
+{
+  "uid": "h20241029143657365639",
+  "tag": "human",
+  "start_city": "南京",
+  "target_city": "武汉",
+  "days": 3,
+  "people_number": 1,
+  "limit_rooms": false,
+  "limits_room_type": false,
+  "hard_logic_py": [
+    "intercity_transport_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane']: intercity_transport_set.add(intercity_transport_type(activity))\nresult=({'train'}==intercity_transport_set)",
+    "result=(day_count(plan)==3)",
+    "result=(people_count(plan)==1)",
+    "result=True\nfor activity in allactivities(plan):\n  if innercity_transport_type(activity_transports(activity))=='taxi'and taxi_cars(activity_transports(activity))!=1: result=False"
+  ],
+  "nature_language": "[当前位置南京,目标位置武汉,旅行人数1,旅行天数3] 当前位置南京，一个人想去武汉玩三天，往返火车，要体验当地美食，希望去一些凉爽的地方",
+  "nature_language_en": "[Current location: Nanjing, Destination: Wuhan, Number of travelers: 1, Travel days: 3] The current location is Nanjing, and one person wants to travel to Wuhan for three days. They plan to take a round-trip train, wish to experience local cuisine, and hope to visit some cool places.",
+  "generate_logic": "[\n    \"result=False\\nintercity_transport_go=''\\nintercity_transport_back=''\\nif allactivities(plan)[0]['type'] == \\\"train\\\" and intercity_transport_origin(allactivities(plan)[0])==start_city(plan) and allactivities(plan)[-1]['type'] == \\\"train\\\" and intercity_transport_origin(allactivities(plan)[-1])==target_city(plan):\\n  result=True\",\n    \"restaurant_type_set=set()\\nfor activity in allactivities(plan):\\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_type_set.add(restaurant_type(activity, target_city(plan)))\\nresult=({\\\"云南菜\\\", \\\"西藏菜\\\", \\\"东北菜\\\", \\\"烧烤\\\", \\\"亚洲菜\\\", \\\"粤菜\\\", \\\"西北菜\\\", \\\"闽菜\\\", \\\"客家菜\\\", \\\"快餐简餐\\\", \\\"川菜\\\", \\\"台湾菜\\\", \\\"其他\\\", \\\"清真菜\\\", \\\"小吃\\\", \\\"西餐\\\", \\\"素食\\\", \\\"日本料理\\\", \\\"江浙菜\\\", \\\"湖北菜\\\", \\\"东南亚菜\\\", \\\"湘菜\\\", \\\"北京菜\\\", \\\"韩国料理\\\", \\\"海鲜\\\", \\\"中东料理\\\", \\\"融合菜\\\", \\\"茶馆/茶室\\\", \\\"酒吧/酒馆\\\", \\\"创意菜\\\", \\\"自助餐\\\", \\\"咖啡店\\\", \\\"本帮菜\\\", \\\"徽菜\\\", \\\"拉美料理\\\", \\\"鲁菜\\\", \\\"新疆菜\\\", \\\"农家菜\\\", \\\"海南菜\\\", \\\"火锅\\\", \\\"面包甜点\\\", \\\"其他中餐\\\"}<=restaurant_type_set)\",\n    \"result=False\\nattraction_type_set=set()\\nfor activity in allactivities(plan):\\n  if activity_type(activity)=='attraction': attraction_type_set.add(attraction_type(activity, target_city(plan)))\\nresult=({\\\"自然风光\\\", \\\"清凉避暑\\\"}&attraction_type_set)\",\n    \"result=(day_count(plan)==3)\",\n    \"result=(people_count(plan)==1)\"\n]"
+}
